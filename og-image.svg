@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+<radialGradient id="a1" cx="15%" cy="0%" r="80%"><stop offset="0" stop-color="#0b3a5c"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+<radialGradient id="a2" cx="85%" cy="100%" r="70%"><stop offset="0" stop-color="#3b1f6b"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+<linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="#05070d"/>
+<rect width="1200" height="630" fill="url(#a1)" opacity=".9"/>
+<rect width="1200" height="630" fill="url(#a2)" opacity=".85"/>
+<g stroke="#7dd3fc" stroke-opacity=".07" stroke-width="1">
+<line x1="0" y1="0" x2="0" y2="630"/><line x1="60" y1="0" x2="60" y2="630"/><line x1="120" y1="0" x2="120" y2="630"/><line x1="180" y1="0" x2="180" y2="630"/><line x1="240" y1="0" x2="240" y2="630"/><line x1="300" y1="0" x2="300" y2="630"/><line x1="360" y1="0" x2="360" y2="630"/><line x1="420" y1="0" x2="420" y2="630"/><line x1="480" y1="0" x2="480" y2="630"/><line x1="540" y1="0" x2="540" y2="630"/><line x1="600" y1="0" x2="600" y2="630"/><line x1="660" y1="0" x2="660" y2="630"/><line x1="720" y1="0" x2="720" y2="630"/><line x1="780" y1="0" x2="780" y2="630"/><line x1="840" y1="0" x2="840" y2="630"/><line x1="900" y1="0" x2="900" y2="630"/><line x1="960" y1="0" x2="960" y2="630"/><line x1="1020" y1="0" x2="1020" y2="630"/><line x1="1080" y1="0" x2="1080" y2="630"/><line x1="1140" y1="0" x2="1140" y2="630"/><line x1="1200" y1="0" x2="1200" y2="630"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/><line x1="0" y1="540" x2="1200" y2="540"/><line x1="0" y1="600" x2="1200" y2="600"/>
+</g>
+<rect x="72" y="72" width="1056" height="486" rx="28" fill="#0a0f1a" fill-opacity=".62" stroke="#ffffff" stroke-opacity=".1"/>
+<text x="120" y="180" font-family="ui-monospace,Menlo,monospace" font-size="24" fill="#7dd3fc" letter-spacing="6">CALCSMART · 22 TOOLS · NO TRACKING</text>
+<text x="118" y="320" font-family="Helvetica,Arial,sans-serif" font-size="96" font-weight="700" fill="#eafcff">算得快，也算得<tspan fill="url(#t)">明白</tspan>。</text>
+<text x="120" y="400" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#9fb0cc">房贷 · 个税 · 工资 · 汇率 · BMI · 单位换算 · 密码生成</text>
+<rect x="120" y="450" width="200" height="4" rx="2" fill="url(#l)"/>
+<text x="120" y="512" font-family="ui-monospace,Menlo,monospace" font-size="24" fill="#6b7c99">calc.148668.xyz   ·   by kudogxy</text>
+</svg>

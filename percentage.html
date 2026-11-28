@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>百分比计算器 | CalcSmart</title>
+<meta name="description" content="免费在线百分比计算器，支持求百分比、百分比换算、增减变化率三种模式，学生和职场人士必备计算工具。">
+<meta name="keywords" content="百分比计算器,百分比,百分比计算,比率计算,变化率,增长率,百分比换算,求百分比">
+<link rel="canonical" href="https://calc.148668.xyz/percentage.html">
+<link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+<meta property="og:title" content="百分比计算器 | CalcSmart">
+<meta property="og:description" content="免费在线百分比计算器，支持求百分比、百分比换算、增减变化率三种模式，学生和职场人士必备计算工具。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/percentage.html">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="百分比计算器 | CalcSmart">
+<meta name="twitter:description" content="免费在线百分比计算器，支持求百分比、百分比换算、增减变化率三种模式，学生和职场人士必备计算工具。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"百分比计算器","url":"https://calc.148668.xyz/percentage.html","description":"免费在线百分比计算器，支持求百分比、百分比换算、增减变化率三种模式，学生和职场人士必备计算工具。"}</script>
+</head>
+<body>
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html" class="">首页</a>
+<a href="mortgage.html" class="">房贷</a>
+<a href="tax.html" class="">个税</a>
+<a href="salary.html" class="">工资</a>
+<a href="bmi.html" class="">BMI</a>
+<a href="unit.html" class="">换算</a>
+<a href="interest.html" class="">利息</a>
+<a href="index.html#tools" class="">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+<div class="container">
+<h1>百分比计算器</h1><p class="subtitle">三种计算</p><div class="card"><h3>① X的Y%</h3><div class="form-row"><div class="form-group"><input type="number" id="a1" value="200"></div><div class="form-group"><input type="number" id="b1" value="15"></div></div><button class="btn" onclick="document.getElementById('r1').textContent='= '+(+document.getElementById('a1').value*(+document.getElementById('b1').value)/100).toFixed(2)">算</button><div id="r1" style="margin-top:10px;font-size:20px;color:#2563eb"></div></div><div class="card" style="margin-top:15px"><h3>② X是Y的%几</h3><div class="form-row"><div class="form-group"><input type="number" id="a2" value="30"></div><div class="form-group"><input type="number" id="b2" value="200"></div></div><button class="btn" onclick="document.getElementById('r2').textContent='= '+(+document.getElementById('a2').value/(+document.getElementById('b2').value)*100).toFixed(2)+'%'">算</button><div id="r2" style="margin-top:10px;font-size:20px;color:#2563eb"></div></div><div class="card" style="margin-top:15px"><h3>③ 变化%</h3><div class="form-row"><div class="form-group"><input type="number" id="a3" value="100"></div><div class="form-group"><input type="number" id="b3" value="130"></div></div><button class="btn" onclick="var c=((+document.getElementById('b3').value-(+document.getElementById('a3').value))/(+document.getElementById('a3').value)*100);document.getElementById('r3').textContent='变化 '+c.toFixed(2)+'%'">算</button><div id="r3" style="margin-top:10px;font-size:20px;color:#2563eb"></div></div></div>
+
+
+</div>
+<div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">© <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br><div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div></footer>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

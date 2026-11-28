@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>热量与基础代谢计算器 BMR / TDEE｜CalcSmart 智算</title>
+<meta name="description" content="在线计算基础代谢率 BMR 与每日总消耗 TDEE，给出减脂、维持、增肌三档热量目标，基于 Mifflin-St Jeor 公式。">
+<meta name="keywords" content="BMR计算器,基础代谢,TDEE,每日热量,卡路里计算,减脂热量,增肌热量">
+<meta name="author" content="kudogxy">
+<link rel="canonical" href="https://calc.148668.xyz/bmr.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="热量与基础代谢计算器 BMR / TDEE｜CalcSmart 智算">
+<meta property="og:description" content="在线计算基础代谢率 BMR 与每日总消耗 TDEE，给出减脂、维持、增肌三档热量目标，基于 Mifflin-St Jeor 公式。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/bmr.html">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"热量与基础代谢计算器","url":"https://calc.148668.xyz/bmr.html","description":"在线计算基础代谢率 BMR 与每日总消耗 TDEE，给出减脂、维持、增肌三档热量目标，基于 Mifflin-St Jeor 公式。","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Person","name":"kudogxy","url":"https://github.com/GuoBing1989100"}}
+</script>
+</head>
+<body>
+
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html">首页</a>
+<a href="mortgage.html">房贷</a>
+<a href="tax.html">个税</a>
+<a href="salary.html">工资</a>
+<a href="bmi.html">BMI</a>
+<a href="unit.html">换算</a>
+<a href="currency.html">汇率</a>
+<a href="index.html#tools">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+
+<div class="container">
+<h1>你每天到底要烧掉<span class="grad">多少卡</span></h1>
+<p class="subtitle">先用 Mifflin-St Jeor 公式算基础代谢 BMR，再按活动量推算每日总消耗 TDEE，最后给出减脂 / 维持 / 增肌三档目标。</p>
+
+<div class="card">
+  <div class="radio-group">
+    <label><input type="radio" name="sex" value="m" checked><span>男性</span></label>
+    <label><input type="radio" name="sex" value="f"><span>女性</span></label>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>年龄</label><input type="number" id="age" value="30" min="10" max="100"></div>
+    <div class="form-group"><label>身高（cm）</label><input type="number" id="ht" value="172" min="100" max="230"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>体重（kg）</label><input type="number" id="wt" value="68" min="25" max="250" step="0.1"></div>
+    <div class="form-group"><label>活动量</label>
+      <select id="act">
+        <option value="1.2">久坐 · 几乎不运动</option>
+        <option value="1.375" selected>轻度 · 每周 1–3 次</option>
+        <option value="1.55">中度 · 每周 3–5 次</option>
+        <option value="1.725">高强度 · 每周 6–7 次</option>
+        <option value="1.9">极高 · 体力工作 / 一天两练</option>
+      </select>
+    </div>
+  </div>
+  <button class="btn" id="go">计算我的热量</button>
+
+  <div class="result-box" id="box" style="display:none">
+    <div class="result-grid">
+      <div><div class="label">基础代谢 BMR</div><div class="big" id="r-bmr">—</div></div>
+      <div><div class="label">每日消耗 TDEE</div><div class="big" id="r-tdee">—</div></div>
+      <div><div class="label">减脂目标</div><div class="big" id="r-cut">—</div></div>
+      <div><div class="label">增肌目标</div><div class="big" id="r-bulk">—</div></div>
+    </div>
+    <p style="margin-top:14px" id="advice"></p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>怎么用这几个数字</h2>
+  <p><strong>BMR</strong> 是你躺着不动也要消耗的能量，占每日消耗的大部分；<strong>TDEE</strong> 才是你真实的一天总消耗。</p>
+  <p>减脂：在 TDEE 基础上减 15% 左右，配合蛋白质 1.6–2 g/kg 体重，掉的是脂肪而不是肌肉。</p>
+  <p>增肌：在 TDEE 基础上加 10–15%，每周涨重控制在体重的 0.25%–0.5%，涨太快多半是脂肪。</p>
+</div>
+
+<script>
+function n(id){ return parseFloat(document.getElementById(id).value)||0; }
+function calc(){
+  var age=n('age'), ht=n('ht'), wt=n('wt'), act=parseFloat(document.getElementById('act').value);
+  var sex = document.querySelector('input[name=sex]:checked').value;
+  if(age<10||ht<100||wt<25){ alert('请填写合理的年龄、身高与体重'); return; }
+  var bmr = sex==='m' ? 10*wt + 6.25*ht - 5*age + 5 : 10*wt + 6.25*ht - 5*age - 161;
+  var tdee = bmr*act;
+  document.getElementById('r-bmr').textContent = Math.round(bmr).toLocaleString() + ' kcal';
+  document.getElementById('r-tdee').textContent = Math.round(tdee).toLocaleString() + ' kcal';
+  document.getElementById('r-cut').textContent = Math.round(tdee*0.85).toLocaleString() + ' kcal';
+  document.getElementById('r-bulk').textContent = Math.round(tdee*1.12).toLocaleString() + ' kcal';
+  var prot = Math.round(wt*1.8);
+  document.getElementById('advice').innerHTML = '蛋白质建议每天 <b>' + prot + ' g</b> 左右；减脂期先保证蛋白和睡眠，再谈热量缺口。';
+  document.getElementById('box').style.display='block';
+}
+document.getElementById('go').addEventListener('click', calc);
+</script>
+<div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">
+  © <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br>
+  <div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div>
+</footer>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

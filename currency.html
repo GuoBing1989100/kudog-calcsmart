@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汇率换算器｜多币种实时汇率 · 离线可用｜CalcSmart 智算</title>
+<meta name="description" content="人民币、美元、欧元、日元、港币等 12 种货币互转，优先取欧洲央行每日基准汇率，断网时使用内置基准价并标注日期。">
+<meta name="keywords" content="汇率换算,美元人民币,欧元汇率,日元换算,港币汇率,实时汇率">
+<meta name="author" content="kudogxy">
+<link rel="canonical" href="https://calc.148668.xyz/currency.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="汇率换算器｜多币种实时汇率 · 离线可用｜CalcSmart 智算">
+<meta property="og:description" content="人民币、美元、欧元、日元、港币等 12 种货币互转，优先取欧洲央行每日基准汇率，断网时使用内置基准价并标注日期。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/currency.html">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"汇率换算器","url":"https://calc.148668.xyz/currency.html","description":"人民币、美元、欧元、日元、港币等 12 种货币互转，优先取欧洲央行每日基准汇率，断网时使用内置基准价并标注日期。","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Person","name":"kudogxy","url":"https://github.com/GuoBing1989100"}}
+</script>
+</head>
+<body>
+
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html">首页</a>
+<a href="mortgage.html">房贷</a>
+<a href="tax.html">个税</a>
+<a href="salary.html">工资</a>
+<a href="bmi.html">BMI</a>
+<a href="unit.html">换算</a>
+<a href="currency.html">汇率</a>
+<a href="index.html#tools">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+
+<div class="container">
+<h1>换汇之前，先<span class="grad">心里有数</span></h1>
+<p class="subtitle">12 种常用货币互转，优先拉取欧洲央行每日基准汇率；连不上网时自动切到内置基准价，并告诉你用的是哪天的价。</p>
+
+<div class="card">
+  <div class="form-row">
+    <div class="form-group"><label>金额</label><input type="number" id="amt" value="1000" min="0" step="0.01"></div>
+    <div class="form-group"><label>从</label><select id="from"></select></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;margin:-6px 0 12px">
+    <button class="btn btn-outline btn-sm" id="swap">⇅ 互换</button>
+    <span class="label" id="rate" style="font-family:var(--mono);font-size:11px">正在读取汇率…</span>
+  </div>
+  <div class="form-group"><label>到</label><select id="to"></select></div>
+  <button class="btn" id="go">换算</button>
+
+  <div class="result-box">
+    <div class="label">结果</div>
+    <div class="big" id="out">—</div>
+    <p style="margin-top:8px" id="meta"></p>
+  </div>
+</div>
+
+<div class="card"><h2>说明</h2><p>数据来源为欧洲央行（ECB）每日发布的参考中间价，工作日更新；周末与节假日沿用上一工作日。实际换汇请以银行或支付平台成交价为准，通常会包含点差与手续费。</p></div>
+
+<script>
+var CUR={"CNY":"人民币","USD":"美元","EUR":"欧元","JPY":"日元","HKD":"港币","GBP":"英镑","KRW":"韩元","THB":"泰铢","AUD":"澳元","CAD":"加元","SGD":"新加坡元","TWD":"新台币"};
+var FALLBACK={"date":"2026-11-27","rates":{"USD":1,"CNY":7.10,"EUR":0.92,"JPY":149.5,"HKD":7.79,"GBP":0.79,"KRW":1370,"THB":34.4,"AUD":1.52,"CAD":1.37,"SGD":1.34,"TWD":31.3}};
+var data=null;
+function fill(sel,def){ sel.innerHTML=''; Object.keys(CUR).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k+' · '+CUR[k]; if(k===def) o.selected=true; sel.appendChild(o); }); }
+fill(document.getElementById('from'),'USD'); fill(document.getElementById('to'),'CNY');
+
+function load(){
+  fetch('https://api.frankfurter.app/latest?from=USD',{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){ data={date:j.date, rates:Object.assign({USD:1}, j.rates)}; ready(false); })
+    .catch(function(){ data=FALLBACK; ready(true); });
+}
+function rateOf(a,b){
+  if(a===b) return 1;
+  var ra=data.rates[a], rb=data.rates[b];
+  if(!ra||!rb) return null;
+  return rb/ra; // 1 a = x b
+}
+function ready(offline){
+  document.getElementById('rate').textContent=(offline?'离线基准价 ':'ECB 基准 ')+data.date;
+  calc();
+}
+function calc(){
+  var amt=parseFloat(document.getElementById('amt').value)||0, a=document.getElementById('from').value, b=document.getElementById('to').value;
+  var r=rateOf(a,b);
+  if(r===null){ document.getElementById('out').textContent='该货币对暂无基准价'; return; }
+  var v=amt*r;
+  document.getElementById('out').textContent=v.toLocaleString('zh-CN',{maximumFractionDigits:2})+' '+b;
+  document.getElementById('meta').innerHTML='1 '+a+' = <b>'+r.toFixed(4)+' '+b+'</b> · 中间价，未含手续费';
+}
+document.getElementById('go').addEventListener('click',calc);
+['amt','from','to'].forEach(function(id){ document.getElementById(id).addEventListener('input',calc); document.getElementById(id).addEventListener('change',calc); });
+document.getElementById('swap').addEventListener('click',function(){
+  var a=document.getElementById('from'), b=document.getElementById('to');
+  var t=a.value; a.value=b.value; b.value=t; calc();
+});
+load();
+</script>
+<div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">
+  © <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br>
+  <div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div>
+</footer>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

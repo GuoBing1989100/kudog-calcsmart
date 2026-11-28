@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base64 编解码工具（支持中文 UTF-8）｜CalcSmart 智算</title>
+<meta name="description" content="文本与 Base64 互转，正确处理中文 UTF-8，支持 URL-safe 模式与一键互换，全部本地计算。">
+<meta name="keywords" content="Base64编码,Base64解码,UTF8 base64,在线编码,url safe base64">
+<meta name="author" content="kudogxy">
+<link rel="canonical" href="https://calc.148668.xyz/base64.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="Base64 编解码工具（支持中文 UTF-8）｜CalcSmart 智算">
+<meta property="og:description" content="文本与 Base64 互转，正确处理中文 UTF-8，支持 URL-safe 模式与一键互换，全部本地计算。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/base64.html">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 编解码","url":"https://calc.148668.xyz/base64.html","description":"文本与 Base64 互转，正确处理中文 UTF-8，支持 URL-safe 模式与一键互换，全部本地计算。","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Person","name":"kudogxy","url":"https://github.com/GuoBing1989100"}}
+</script>
+</head>
+<body>
+
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html">首页</a>
+<a href="mortgage.html">房贷</a>
+<a href="tax.html">个税</a>
+<a href="salary.html">工资</a>
+<a href="bmi.html">BMI</a>
+<a href="unit.html">换算</a>
+<a href="currency.html">汇率</a>
+<a href="index.html#tools">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+
+<div class="container">
+<h1>Base64 编解码，<span class="grad">中文不乱码</span></h1>
+<p class="subtitle">用 TextEncoder 处理 UTF-8，中文、emoji 都能正确往返；可选 URL-safe 变体。</p>
+
+<div class="card">
+  <div class="radio-group">
+    <label><input type="checkbox" id="safe"><span>URL-safe（把 + / 换成 - _）</span></label>
+  </div>
+  <div class="form-row" style="grid-template-columns:1fr">
+    <div class="form-group"><label>输入</label><textarea id="in" rows="6" placeholder="要编码的文本，或要解码的 Base64…" style="resize:vertical"></textarea></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" id="enc">编码 →</button>
+    <button class="btn btn-outline" id="dec">← 解码</button>
+    <button class="btn btn-outline" id="swap">交换</button>
+    <button class="btn btn-outline" id="copy">复制结果</button>
+  </div>
+  <div class="form-group" style="margin-top:18px"><label>结果</label>
+    <textarea id="out" rows="6" readonly placeholder="结果显示在这里" style="resize:vertical;font-family:var(--mono);font-size:13px"></textarea>
+  </div>
+</div>
+
+<div class="card"><h2>关于 Base64</h2><p>Base64 只是编码、不是加密——任何人都能解回原文，别用它藏密码。它常出现在 Data URL、JWT 载荷与邮件头里。</p></div>
+
+<script>
+function b64enc(str,urlSafe){
+  var bytes=new TextEncoder().encode(str);
+  var bin=''; bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
+  var r=btoa(bin);
+  return urlSafe ? r.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') : r;
+}
+function b64dec(str){
+  var s=str.trim().replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length%4) s+='=';
+  var bin=atob(s);
+  var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+document.getElementById('enc').addEventListener('click',function(){
+  var v=document.getElementById('in').value;
+  try{ document.getElementById('out').value=b64enc(v, document.getElementById('safe').checked); }
+  catch(e){ kdToast('编码失败：'+e.message); }
+});
+document.getElementById('dec').addEventListener('click',function(){
+  var v=document.getElementById('in').value;
+  try{ document.getElementById('out').value=b64dec(v); }
+  catch(e){ kdToast('不是有效的 Base64'); }
+});
+document.getElementById('swap').addEventListener('click',function(){
+  var a=document.getElementById('in').value, b=document.getElementById('out').value;
+  document.getElementById('in').value=b; document.getElementById('out').value=a;
+});
+document.getElementById('copy').addEventListener('click',function(){
+  var v=document.getElementById('out').value;
+  if(!v){ kdToast('先算出结果'); return; }
+  navigator.clipboard.writeText(v).then(function(){kdToast('已复制')});
+});
+</script>
+<div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">
+  © <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br>
+  <div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div>
+</footer>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

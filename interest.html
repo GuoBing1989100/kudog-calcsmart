@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>利息计算器 — 存款贷款利息 | CalcSmart</title>
+<meta name="description" content="免费在线利息计算器，支持单利和复利两种计算方式，输入本金、年利率和期限即可计算存款贷款利息总额，附2026银行利率参考。">
+<meta name="keywords" content="利息计算器,存款利息,复利计算器,单利计算,贷款利息,利息计算,银行利率,理财收益,复利,年利率">
+<link rel="canonical" href="https://calc.148668.xyz/interest.html">
+<link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+<meta property="og:title" content="利息计算器 — 存款贷款利息 | CalcSmart">
+<meta property="og:description" content="免费在线利息计算器，支持单利和复利两种计算方式，输入本金、年利率和期限即可计算存款贷款利息总额，附2026银行利率参考。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/interest.html">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="利息计算器 — 存款贷款利息 | CalcSmart">
+<meta name="twitter:description" content="免费在线利息计算器，支持单利和复利两种计算方式，输入本金、年利率和期限即可计算存款贷款利息总额，附2026银行利率参考。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"利息计算器","url":"https://calc.148668.xyz/interest.html","description":"免费在线利息计算器，支持单利和复利两种计算方式，输入本金、年利率和期限即可计算存款贷款利息总额，附2026银行利率参考。"}</script>
+</head>
+<body>
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html" class="">首页</a>
+<a href="mortgage.html" class="">房贷</a>
+<a href="tax.html" class="">个税</a>
+<a href="salary.html" class="">工资</a>
+<a href="bmi.html" class="">BMI</a>
+<a href="unit.html" class="">换算</a>
+<a href="interest.html" class="active">利息</a>
+<a href="index.html#tools" class="">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+<div class="container">
+<h1>利息计算器</h1><p class="subtitle">单利 / 复利</p><div class="card"><div class="radio-group"><label><input type="radio" name="t" value="s" checked>单利</label><label><input type="radio" name="t" value="c">复利</label></div><div class="form-row"><div class="form-group"><label>本金(元)</label><input type="number" id="p" value="100000"></div><div class="form-group"><label>年利率(%)</label><input type="number" id="r" value="3.5" step="0.01"></div><div class="form-group"><label>年数</label><input type="number" id="n" value="3"></div></div><button class="btn" onclick="calc()">计算</button><div id="res" style="margin-top:20px;font-size:18px"></div></div><div class="card" style="margin-top:20px"><h2>2026银行利率</h2><p>活期0.2% | 1年1.45% | 3年1.95% | 5年2.0%</p></div><script>function calc(){const P=+document.getElementById("p").value,r=+document.getElementById("r").value/100,n=+document.getElementById("n").value;const s=document.querySelector("[name=t]:checked").value;let i,t;if(s==="s"){i=P*r*n;t=P+i}else{t=P*Math.pow(1+r,n);i=t-P}document.getElementById("res").innerHTML="<p>💰 本金：¥"+P.toLocaleString()+"</p><p>📈 利息：<b>¥"+i.toFixed(2)+"</b></p><p>🏦 合计：<b style=color:green;font-size:22px>¥"+t.toFixed(2)+"</b></p>"}</script>
+</div><div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">© <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br><div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div></footer></div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

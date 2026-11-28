@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>面积计算器 | CalcSmart</title>
+<meta name="description" content="免费在线面积计算器，支持矩形、圆形、三角形、平行四边形、梯形等多种图形面积计算，工程和学习好帮手。">
+<meta name="keywords" content="面积计算器,面积公式,矩形面积,圆形面积,三角形面积,平行四边形面积,梯形面积,面积计算,几何面积">
+<link rel="canonical" href="https://calc.148668.xyz/area-calc.html">
+<link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+<meta property="og:title" content="面积计算器 | CalcSmart">
+<meta property="og:description" content="免费在线面积计算器，支持矩形、圆形、三角形、平行四边形、梯形等多种图形面积计算，工程和学习好帮手。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/area-calc.html">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="面积计算器 | CalcSmart">
+<meta name="twitter:description" content="免费在线面积计算器，支持矩形、圆形、三角形、平行四边形、梯形等多种图形面积计算，工程和学习好帮手。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"面积计算器","url":"https://calc.148668.xyz/area-calc.html","description":"免费在线面积计算器，支持矩形、圆形、三角形、平行四边形、梯形等多种图形面积计算，工程和学习好帮手。"}</script>
+</head>
+<body>
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html" class="">首页</a>
+<a href="mortgage.html" class="">房贷</a>
+<a href="tax.html" class="">个税</a>
+<a href="salary.html" class="">工资</a>
+<a href="bmi.html" class="">BMI</a>
+<a href="unit.html" class="">换算</a>
+<a href="interest.html" class="">利息</a>
+<a href="index.html#tools" class="">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+<div class="container">
+<h1>面积计算器</h1><p class="subtitle">选择图形</p><div class="card"><select id="s" onchange="show()" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;font-size:16px;margin-bottom:15px"><option value="rect">长方形</option><option value="circle">圆</option><option value="tri">三角形</option></select><div id="f"></div><button class="btn" onclick="calc()">算</button><div id="r" style="margin-top:15px;font-size:20px;color:#2563eb"></div></div><script>const S={rect:{f:[["长","l",10],["宽","w",5]],c:v=>v.l*v.w},circle:{f:[["半径","r",5]],c:v=>Math.PI*v.r*v.r},tri:{f:[["底","b",10],["高","h",6]],c:v=>v.b*v.h/2}};function show(){const s=S[document.getElementById("s").value];document.getElementById("f").innerHTML=s.f.map(([l,id,v])=>"<div class=form-group><label>"+l+"</label><input type=number id=s_"+id+" value="+v+"></div>").join("")}show();function calc(){const s=S[document.getElementById("s").value],v={};s.f.forEach(([,id])=>v[id]=+document.getElementById("s_"+id).value);document.getElementById("r").innerHTML="面积 = <b>"+s.c(v).toFixed(4)+"</b>"}</script>
+</div><div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">© <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br><div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div></footer></div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

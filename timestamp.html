@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unix 时间戳转换工具｜秒 / 毫秒 ↔ 日期时间｜CalcSmart 智算</title>
+<meta name="description" content="时间戳与日期时间双向转换，自动识别秒或毫秒，显示本地时区与 UTC，支持一键取当前时间戳。">
+<meta name="keywords" content="时间戳转换,unix timestamp,毫秒时间戳,日期转换,时间戳在线">
+<meta name="author" content="kudogxy">
+<link rel="canonical" href="https://calc.148668.xyz/timestamp.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="Unix 时间戳转换工具｜秒 / 毫秒 ↔ 日期时间｜CalcSmart 智算">
+<meta property="og:description" content="时间戳与日期时间双向转换，自动识别秒或毫秒，显示本地时区与 UTC，支持一键取当前时间戳。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/timestamp.html">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Unix 时间戳转换","url":"https://calc.148668.xyz/timestamp.html","description":"时间戳与日期时间双向转换，自动识别秒或毫秒，显示本地时区与 UTC，支持一键取当前时间戳。","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Person","name":"kudogxy","url":"https://github.com/GuoBing1989100"}}
+</script>
+</head>
+<body>
+
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html">首页</a>
+<a href="mortgage.html">房贷</a>
+<a href="tax.html">个税</a>
+<a href="salary.html">工资</a>
+<a href="bmi.html">BMI</a>
+<a href="unit.html">换算</a>
+<a href="currency.html">汇率</a>
+<a href="index.html#tools">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+
+<div class="container">
+<h1>时间戳和日期，<span class="grad">互相翻译</span></h1>
+<p class="subtitle">粘贴一串数字自动识别秒 / 毫秒，也可以反过来把日期时间转成时间戳。显示你所在时区的时间。</p>
+
+<div class="card">
+  <h2>时间戳 → 日期时间</h2>
+  <div class="form-row">
+    <div class="form-group"><label>Unix 时间戳</label><input type="text" id="ts" placeholder="例如 1780000000 或 1780000000000"></div>
+    <div class="form-group" style="display:flex;align-items:flex-end;gap:8px">
+      <button class="btn" id="toDate">转换</button>
+      <button class="btn btn-outline" id="now">当前时间</button>
+    </div>
+  </div>
+  <div class="result-box" id="dbox" style="display:none">
+    <div class="result-grid">
+      <div><div class="label">本地时间</div><div class="big" id="r-local" style="font-size:18px">—</div></div>
+      <div><div class="label">UTC</div><div class="big" id="r-utc" style="font-size:18px">—</div></div>
+      <div><div class="label">识别为</div><div class="big" id="r-unit" style="font-size:18px">—</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>日期时间 → 时间戳</h2>
+  <div class="form-row">
+    <div class="form-group"><label>日期与时间</label><input type="text" id="dt" placeholder="2026-11-28 20:00:00"></div>
+    <div class="form-group" style="display:flex;align-items:flex-end"><button class="btn" id="toTs">转换</button></div>
+  </div>
+  <div class="result-box" id="tbox" style="display:none">
+    <div class="result-grid">
+      <div><div class="label">秒</div><div class="big" id="r-sec" style="font-size:18px">—</div></div>
+      <div><div class="label">毫秒</div><div class="big" id="r-ms" style="font-size:18px">—</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="card"><h2>小贴士</h2><p>10 位是秒、13 位是毫秒，本工具会自动判断。你所在的时区为 <strong id="tz"></strong>。</p></div>
+
+<script>
+var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+document.getElementById('tz').textContent=tz+'（UTC'+ (new Date().getTimezoneOffset()<=0?'+':'') + (-new Date().getTimezoneOffset()/60) +'）';
+function fmt(d){
+  var p=function(n){return String(n).padStart(2,'0')};
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+document.getElementById('now').addEventListener('click',function(){document.getElementById('ts').value=Math.floor(Date.now()/1000);document.getElementById('toDate').click();});
+document.getElementById('toDate').addEventListener('click',function(){
+  var v=document.getElementById('ts').value.trim().replace(/[^0-9]/g,'');
+  if(!v){ kdToast('先填一个时间戳'); return; }
+  var ms=v.length>10?parseInt(v):parseInt(v)*1000;
+  var d=new Date(ms);
+  if(isNaN(d)){ kdToast('这串数字不是有效时间戳'); return; }
+  document.getElementById('r-local').textContent=fmt(d);
+  document.getElementById('r-utc').textContent=fmt(new Date(d.getTime()+d.getTimezoneOffset()*60000))+' UTC';
+  document.getElementById('r-unit').textContent=v.length>10?'毫秒':'秒';
+  document.getElementById('dbox').style.display='block';
+});
+document.getElementById('toTs').addEventListener('click',function(){
+  var s=document.getElementById('dt').value.trim().replace(' ','T');
+  var d=new Date(s);
+  if(isNaN(d)){ kdToast('格式建议：2026-11-28 20:00:00'); return; }
+  document.getElementById('r-sec').textContent=Math.floor(d.getTime()/1000);
+  document.getElementById('r-ms').textContent=d.getTime();
+  document.getElementById('tbox').style.display='block';
+});
+</script>
+<div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">
+  © <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br>
+  <div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div>
+</footer>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

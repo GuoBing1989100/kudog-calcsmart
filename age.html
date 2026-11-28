@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>年龄计算器在线 — 精确计算周岁虚岁 | CalcSmart</title>
+<meta name="description" content="免费在线年龄计算器，输入出生日期精确计算周岁、虚岁、总天数和距下次生日天数，支持退休和法定年龄查询。">
+<meta name="keywords" content="年龄计算器,年龄计算,周岁计算,虚岁计算,出生日期算年龄,生日计算,总天数,退休年龄,年龄在线计算">
+<link rel="canonical" href="https://calc.148668.xyz/age.html">
+<link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+<meta property="og:title" content="年龄计算器在线 — 精确计算周岁虚岁 | CalcSmart">
+<meta property="og:description" content="免费在线年龄计算器，输入出生日期精确计算周岁、虚岁、总天数和距下次生日天数，支持退休和法定年龄查询。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/age.html">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="年龄计算器在线 — 精确计算周岁虚岁 | CalcSmart">
+<meta name="twitter:description" content="免费在线年龄计算器，输入出生日期精确计算周岁、虚岁、总天数和距下次生日天数，支持退休和法定年龄查询。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"年龄计算器在线","url":"https://calc.148668.xyz/age.html","description":"免费在线年龄计算器，输入出生日期精确计算周岁、虚岁、总天数和距下次生日天数，支持退休和法定年龄查询。"}</script>
+</head>
+<body>
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html" class="">首页</a>
+<a href="mortgage.html" class="">房贷</a>
+<a href="tax.html" class="">个税</a>
+<a href="salary.html" class="">工资</a>
+<a href="bmi.html" class="">BMI</a>
+<a href="unit.html" class="">换算</a>
+<a href="interest.html" class="">利息</a>
+<a href="index.html#tools" class="">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+<div class="container">
+<h1>年龄计算器</h1><p class="subtitle">输入出生日期，计算周岁、虚岁、总天数</p><div class="card"><div class="form-group"><label>出生日期</label><input type="date" id="bd"></div><button class="btn" onclick="calc()">计算</button><div id="r" style="margin-top:20px;font-size:18px"></div></div><div class="card" style="margin-top:20px"><h2>说明</h2><p>周岁：国际通用，出生为0岁。虚岁：中国传统，出生为1岁。法律以周岁为准。</p><p><strong>退休年龄</strong>：男60岁，女工人50岁。<strong>结婚年龄</strong>：男22，女20周岁。</p></div><script>function calc(){const bd=new Date(document.getElementById("bd").value);if(isNaN(bd)){alert("请选择日期");return}const now=new Date(),days=Math.floor((now-bd)/864e5);let y=now.getFullYear()-bd.getFullYear(),m=now.getMonth()-bd.getMonth(),d=now.getDate()-bd.getDate();if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}const nx=new Date(now.getFullYear(),bd.getMonth(),bd.getDate());if(nx<=now)nx.setFullYear(nx.getFullYear()+1);document.getElementById("r").innerHTML="<p>🎂 周岁：<b>"+y+"岁"+m+"月"+d+"天</b></p><p>📅 虚岁：<b>"+(y+1)+"岁</b></p><p>⏱️ 已过：<b>"+days.toLocaleString()+"天</b></p><p>🎉 距下次生日：<b>"+Math.ceil((nx-now)/864e5)+"天</b></p>"}</script>
+</div><div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">© <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br><div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div></footer></div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

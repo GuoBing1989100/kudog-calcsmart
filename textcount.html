@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文本字数统计工具｜字符 汉字 词数 阅读时长｜CalcSmart 智算</title>
+<meta name="description" content="实时统计文本的字数、字符数（含/不含空格）、汉字数、英文单词数、行数与阅读时长，纯本地处理，适合公众号、论文与文案。">
+<meta name="keywords" content="字数统计,字符统计,文本统计,阅读时长,公众号字数,论文查字数">
+<meta name="author" content="kudogxy">
+<link rel="canonical" href="https://calc.148668.xyz/textcount.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="文本字数统计工具｜字符 汉字 词数 阅读时长｜CalcSmart 智算">
+<meta property="og:description" content="实时统计文本的字数、字符数（含/不含空格）、汉字数、英文单词数、行数与阅读时长，纯本地处理，适合公众号、论文与文案。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/textcount.html">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"文本字数统计","url":"https://calc.148668.xyz/textcount.html","description":"实时统计文本的字数、字符数（含/不含空格）、汉字数、英文单词数、行数与阅读时长，纯本地处理，适合公众号、论文与文案。","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Person","name":"kudogxy","url":"https://github.com/GuoBing1989100"}}
+</script>
+</head>
+<body>
+
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html">首页</a>
+<a href="mortgage.html">房贷</a>
+<a href="tax.html">个税</a>
+<a href="salary.html">工资</a>
+<a href="bmi.html">BMI</a>
+<a href="unit.html">换算</a>
+<a href="currency.html">汇率</a>
+<a href="index.html#tools">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+
+<div class="container">
+<h1>这段文字到底<span class="grad">多长</span></h1>
+<p class="subtitle">边打字边统计：字符、汉字、英文词、行数、阅读时长一次看清。文本不会离开你的浏览器。</p>
+
+<div class="card">
+  <div class="form-group"><label>把文本贴进来</label>
+    <textarea id="txt" rows="9" placeholder="在这里输入或粘贴文本……" style="resize:vertical;min-height:180px"></textarea>
+  </div>
+  <div class="result-grid" style="margin-top:6px">
+    <div><div class="label">字符（含空格）</div><div class="big" id="c1">0</div></div>
+    <div><div class="label">字符（不含空格）</div><div class="big" id="c2">0</div></div>
+    <div><div class="label">汉字</div><div class="big" id="c3">0</div></div>
+    <div><div class="label">英文单词</div><div class="big" id="c4">0</div></div>
+    <div><div class="label">行数</div><div class="big" id="c5">0</div></div>
+    <div><div class="label">预计阅读</div><div class="big" id="c6">0 分钟</div></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <button class="btn btn-outline btn-sm" id="copy">复制文本</button>
+    <button class="btn btn-outline btn-sm" id="clear">清空</button>
+  </div>
+</div>
+
+<div class="card"><h2>统计口径</h2><p>汉字按 Unicode 中日韩统一表意文字计；英文单词按空白与标点切分；阅读时长按每分钟 400 字估算。</p></div>
+
+<script>
+var t=document.getElementById('txt');
+function count(){
+  var s=t.value;
+  var han=(s.match(/[\u4e00-\u9fa5]/g)||[]).length;
+  var words=(s.replace(/[\u4e00-\u9fa5]/g,' ').match(/[A-Za-z0-9'’_-]+/g)||[]).length;
+  document.getElementById('c1').textContent=s.length.toLocaleString();
+  document.getElementById('c2').textContent=s.replace(/\s/g,'').length.toLocaleString();
+  document.getElementById('c3').textContent=han.toLocaleString();
+  document.getElementById('c4').textContent=words.toLocaleString();
+  document.getElementById('c5').textContent=(s?s.split(/\n/).length:0).toLocaleString();
+  document.getElementById('c6').textContent=Math.max(1,Math.round((han+words)/400))+' 分钟';
+}
+t.addEventListener('input',count); count();
+document.getElementById('clear').addEventListener('click',function(){t.value='';count();t.focus();});
+document.getElementById('copy').addEventListener('click',function(){
+  navigator.clipboard.writeText(t.value).then(function(){kdToast('文本已复制')});
+});
+</script>
+<div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">
+  © <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br>
+  <div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div>
+</footer>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

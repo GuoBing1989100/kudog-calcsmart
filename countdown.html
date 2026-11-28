@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纪念日倒计时计算器 — 在一起多少天 | CalcSmart</title>
+<meta name="description" content="纪念日倒计时计算器：计算两个日期之间的天数，生成精美分享卡片。恋爱纪念日、生日倒计时。">
+<meta name="keywords" content="纪念日计算器,倒计时,在一起多少天,日期计算器,天数计算">
+<link rel="canonical" href="https://calc.148668.xyz/countdown.html">
+<link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"怎么计算两个日期之间的天数？","acceptedAnswer":{"@type":"Answer","text":"输入开始日期和结束日期，系统会自动计算两个日期之间的天数差。"}},
+{"@type":"Question","name":"可以分享结果吗？","acceptedAnswer":{"@type":"Answer","text":"可以！计算后会生成分享卡片和文字，一键复制分享给朋友。"}}
+]}
+</script>
+    <meta property="og:title" content="纪念日倒计时计算器 — 在一起多少天 | CalcSmart">
+    <meta property="og:description" content="纪念日倒计时计算器：计算两个日期之间的天数，生成精美分享卡片。恋爱纪念日、生日倒计时。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://calc.148668.xyz/countdown.html">
+    <meta property="og:image" content="https://calc.148668.xyz/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="纪念日倒计时计算器 — 在一起多少天 | CalcSmart">
+    <meta name="twitter:description" content="纪念日倒计时计算器：计算两个日期之间的天数，生成精美分享卡片。恋爱纪念日、生日倒计时。">
+</head>
+<body>
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html" class="">首页</a>
+<a href="mortgage.html" class="">房贷</a>
+<a href="tax.html" class="">个税</a>
+<a href="salary.html" class="">工资</a>
+<a href="bmi.html" class="">BMI</a>
+<a href="unit.html" class="">换算</a>
+<a href="interest.html" class="">利息</a>
+<a href="index.html#tools" class="">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+
+<div class="container">
+<h1 data-t="countdownTitle">纪念日 & 倒计时计算器</h1>
+<p class="subtitle" data-t="countdownSub">计算两个日期之间的天数，生成分享卡片</p>
+
+<div class="card">
+  <div class="form-row">
+    <div class="form-group"><label data-t="startDate">开始日期</label><input type="date" id="startDate"></div>
+    <div class="form-group"><label data-t="endDate">结束日期（默认今天）</label><input type="date" id="endDate"></div>
+  </div>
+  <button class="btn" onclick="calcDays()" data-t="calculate">计算</button>
+</div>
+
+<div id="result" style="display:none">
+  <div class="share-card" id="shareCard">
+    <div class="text" id="shareText"></div>
+    <div class="days" id="dayCount"></div>
+    <div class="text" data-t="daysCount">天</div>
+  </div>
+  <div style="text-align:center;margin-top:1rem">
+    <button class="btn btn-outline btn-sm" onclick="copyShare()" data-t="copyShare">复制分享文字</button>
+    <span id="copyMsg" style="margin-left:.5rem;color:var(--blue);font-size:.85rem"></span>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem">
+    <h2>📊 详细信息</h2>
+    <div id="details" style="font-size:.9rem;line-height:2"></div>
+  </div>
+</div>
+
+<section class="faq">
+<h2>FAQ</h2>
+<details><summary>怎么计算两个日期之间的天数？</summary><p>输入开始和结束日期，系统自动计算天数差。</p></details>
+<details><summary>可以分享结果吗？</summary><p>计算后点击"复制分享文字"即可一键分享。</p></details>
+</section>
+</div>
+
+<div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+<footer class="footer">© <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br><div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div></footer>
+
+<script src="i18n.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('endDate').value = today;
+  // Default: 1 year ago
+  const d = new Date();
+  d.setFullYear(d.getFullYear() - 1);
+  document.getElementById('startDate').value = d.toISOString().split('T')[0];
+  calcDays();
+});
+
+function calcDays() {
+  const s = new Date(document.getElementById('startDate').value);
+  const e = new Date(document.getElementById('endDate').value || new Date().toISOString().split('T')[0]);
+  if (isNaN(s)) return;
+  
+  const diff = e - s;
+  const days = Math.round(diff / 86400000);
+  const absDays = Math.abs(days);
+  
+  document.getElementById('dayCount').textContent = absDays;
+  
+  if (days >= 0) {
+    document.getElementById('shareText').textContent = t('togetherText');
+    document.getElementById('shareCard').style.background = 'linear-gradient(135deg, #2563eb, #7c3aed)';
+  } else {
+    document.getElementById('shareText').textContent = t('daysUntil');
+    document.getElementById('shareCard').style.background = 'linear-gradient(135deg, #059669, #2563eb)';
+  }
+
+  // Details
+  const weeks = Math.floor(absDays / 7);
+  const months = Math.round(absDays / 30.44);
+  const hours = absDays * 24;
+  const detailsZh = `📅 共 <b>${absDays}</b> 天 ≈ <b>${weeks}</b> 周 ≈ <b>${months}</b> 个月<br>⏰ 约 <b>${hours.toLocaleString()}</b> 小时<br>💕 从 ${document.getElementById('startDate').value} 到 ${document.getElementById('endDate').value || '今天'}`;
+  const detailsEn = `📅 Total <b>${absDays}</b> days ≈ <b>${weeks}</b> weeks ≈ <b>${months}</b> months<br>⏰ About <b>${hours.toLocaleString()}</b> hours<br>💕 From ${document.getElementById('startDate').value} to ${document.getElementById('endDate').value || 'today'}`;
+  document.getElementById('details').innerHTML = lang === 'zh' ? detailsZh : detailsEn;
+  
+  document.getElementById('result').style.display = 'block';
+}
+
+function copyShare() {
+  const days = document.getElementById('dayCount').textContent;
+  const text = `${t('togetherText')} ${days} ${t('daysCount')} 💕 — CalcSmart`;
+  navigator.clipboard.writeText(text).then(() => {
+    document.getElementById('copyMsg').textContent = t('copied');
+    setTimeout(() => document.getElementById('copyMsg').textContent = '', 2000);
+  });
+}
+</script>
+<script src="app.js" defer></script>
+</body>
+</html>

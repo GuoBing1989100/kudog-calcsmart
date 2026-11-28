@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CalcSmart 智算｜免费在线计算器大全 · 房贷 个税 工资 汇率 BMI 单位换算</title>
+<meta name="description" content="CalcSmart 智算：22 个免费在线计算工具。房贷月供、个税与税后工资、存款利息、汇率换算、BMI 与基础代谢、单位/面积/进制换算、年龄与日期差、密码生成、Base64、文本统计等。全部在浏览器本地计算，不上传数据，无广告。">
+<meta name="keywords" content="在线计算器,房贷计算器,个税计算器,税后工资计算,利息计算器,汇率换算,BMI计算器,BMR基础代谢,单位换算,面积计算器,进制转换,日期计算,年龄计算器,倒计时,百分比计算器,折扣计算器,密码生成器,Base64,时间戳转换,文本统计,AA分账,免费计算器">
+<meta name="author" content="kudogxy">
+<link rel="canonical" href="https://calc.148668.xyz/">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="CalcSmart 智算｜22 个免费在线计算器">
+<meta property="og:description" content="房贷、个税、工资、利息、汇率、BMI、单位换算、密码生成、时间戳……全部本地计算，无广告。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calc.148668.xyz/">
+<meta property="og:image" content="https://calc.148668.xyz/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"CalcSmart 智算","url":"https://calc.148668.xyz/","author":{"@type":"Person","name":"kudogxy","url":"https://github.com/GuoBing1989100"},"description":"22 个免费在线计算工具，全部在浏览器本地计算","potentialAction":{"@type":"SearchAction","target":"https://calc.148668.xyz/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"CalcSmart 有哪些计算器？","acceptedAnswer":{"@type":"Answer","text":"共 22 个：房贷、个税、税后工资、利息、汇率、百分比、折扣、AA 分账、BMI、基础代谢热量、单位换算、面积、进制、日期差、年龄、倒计时、时间戳、随机数、密码生成、Base64、文本统计、电费。"}},
+{"@type":"Question","name":"需要注册或付费吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。完全免费、无广告、无账号，所有计算都在浏览器本地完成，输入的数据不会上传。"}},
+{"@type":"Question","name":"支持手机使用吗？","acceptedAnswer":{"@type":"Answer","text":"支持。页面为响应式设计，手机、平板、电脑均可使用，也可添加到主屏幕当 App 用。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="header"><div class="header-inner">
+<a href="index.html" class="logo"><span class="mark">∑</span><span>CalcSmart 智算</span></a>
+<button class="nav-toggle" aria-label="菜单">☰</button>
+<nav class="nav"><a href="index.html" class="active">首页</a>
+<a href="mortgage.html">房贷</a>
+<a href="tax.html">个税</a>
+<a href="salary.html">工资</a>
+<a href="bmi.html">BMI</a>
+<a href="unit.html">换算</a>
+<a href="currency.html">汇率</a>
+<a href="#tools">全部工具</a>
+<button class="lang-btn" onclick="toggleLang()">中 / EN</button></nav>
+</div></header>
+<div class="kd-bg" aria-hidden="true"></div>
+
+<div class="container-wide">
+
+  <section class="hero">
+    <div class="hero-aura" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="kicker"><span class="dot"></span>CALCSMART · 22 TOOLS · NO TRACKING</div>
+    <h1>算得快，也算得<span class="grad">明白</span>。</h1>
+    <p class="subtitle">22 个日常计算工具，从房贷月供到一顿饭的 AA 分账。全部在浏览器里算完，<strong style="color:#dbe2f2">数据不出设备、不上传、不留痕</strong>。</p>
+
+    <div class="hero-stats">
+      <div><b>22</b><span>个计算工具</span></div>
+      <div><b>0</b><span>次数据上传</span></div>
+      <div><b>0</b><span>条广告</span></div>
+      <div><b>100%</b><span>本地运算</span></div>
+      <div><b>&lt;100KB</b><span>整站体积</span></div>
+    </div>
+  </section>
+
+  <div id="tools">
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="text" placeholder="搜索：房贷、汇率、BMI、密码……" autocomplete="off" spellcheck="false" aria-label="搜索工具">
+        <kbd>/</kbd>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="全部">全部</button>
+        <button class="chip" data-cat="财务">财务</button>
+        <button class="chip" data-cat="健康">健康</button>
+        <button class="chip" data-cat="时间">时间</button>
+        <button class="chip" data-cat="换算">换算</button>
+        <button class="chip" data-cat="日常">日常</button>
+      </div>
+    </div>
+
+    <div class="calc-grid" id="grid">
+
+      <a class="calc-card" href="mortgage.html" data-cat="财务" data-search="房贷 月供 等额本息 等额本金 还款 利息 贷款 mortgage">
+        <span class="go">↗</span><div class="icon">🏠</div><h2>房贷计算器</h2><p>等额本息 / 等额本金，月供、总利息与还款明细表</p>
+      </a>
+
+      <a class="calc-card" href="tax.html" data-cat="财务" data-search="个税 个人所得税 税率 专项扣除 起征点 tax">
+        <span class="go">↗</span><div class="icon">💰</div><h2>个税计算器</h2><p>2026 七级累进税率，专项附加扣除，算到实发</p>
+      </a>
+
+      <a class="calc-card" href="salary.html" data-cat="财务" data-search="税后工资 五险一金 到手 社保 公积金 salary">
+        <span class="go">↗</span><div class="icon">💼</div><h2>税后工资</h2><p>扣五险一金与个税，看真正到手多少</p>
+      </a>
+
+      <a class="calc-card" href="interest.html" data-cat="财务" data-search="利息 存款 单利 复利 年化 interest">
+        <span class="go">↗</span><div class="icon">🏦</div><h2>利息计算器</h2><p>单利 / 复利对照，存款与借款都适用</p>
+      </a>
+
+      <a class="calc-card" href="currency.html" data-cat="财务" data-search="汇率 换算 美元 欧元 日元 港币 外币 currency fx">
+        <span class="go">↗</span><div class="icon">💱</div><h2>汇率换算</h2><p>多币种实时汇率，断网时用本地基准价</p>
+      </a>
+
+      <a class="calc-card" href="percentage.html" data-cat="财务" data-search="百分比 比例 涨跌幅 变化率 percentage">
+        <span class="go">↗</span><div class="icon">📊</div><h2>百分比计算器</h2><p>占比、增长、下降三种常用算法</p>
+      </a>
+
+      <a class="calc-card" href="discount.html" data-cat="财务" data-search="折扣 打折 优惠 原价 现价 discount">
+        <span class="go">↗</span><div class="icon">🏷️</div><h2>折扣计算器</h2><p>几折、省了多少、折后单价一并算清</p>
+      </a>
+
+      <a class="calc-card" href="tip.html" data-cat="财务" data-search="AA 分账 聚餐 账单 平分 小费 tip split">
+        <span class="go">↗</span><div class="icon">👥</div><h2>AA 分账</h2><p>账单、人数、小费，一人该付多少</p>
+      </a>
+
+      <a class="calc-card" href="bmi.html" data-cat="健康" data-search="BMI 体重 身高 胖瘦 健康 bmi">
+        <span class="go">↗</span><div class="icon">⚖️</div><h2>BMI 计算器</h2><p>身高体重算指数，标出你落在哪一档</p>
+      </a>
+
+      <a class="calc-card" href="bmr.html" data-cat="健康" data-search="BMR 基础代谢 热量 卡路里 减脂 增肌 TDEE bmr calorie">
+        <span class="go">↗</span><div class="icon">🔥</div><h2>热量 / BMR</h2><p>基础代谢与每日消耗，给出减脂增肌热量区间</p>
+      </a>
+
+      <a class="calc-card" href="unit.html" data-cat="换算" data-search="单位 换算 长度 重量 温度 体积 速度 unit">
+        <span class="go">↗</span><div class="icon">📐</div><h2>单位换算</h2><p>长度、重量、温度、面积、体积、速度</p>
+      </a>
+
+      <a class="calc-card" href="area-calc.html" data-cat="换算" data-search="面积 矩形 圆 三角形 梯形 平方米 area">
+        <span class="go">↗</span><div class="icon">🔲</div><h2>面积计算器</h2><p>矩形、圆、三角形、梯形、平行四边形</p>
+      </a>
+
+      <a class="calc-card" href="converter.html" data-cat="换算" data-search="进制 二进制 八进制 十六进制 转换 base converter">
+        <span class="go">↗</span><div class="icon">🔢</div><h2>进制转换</h2><p>二 / 八 / 十 / 十六进制互转，即时校验</p>
+      </a>
+
+      <a class="calc-card" href="power.html" data-cat="换算" data-search="电费 功率 瓦数 度电 kWh 一个月 power">
+        <span class="go">↗</span><div class="icon">⚡</div><h2>电费计算器</h2><p>按功率与使用时长，估算每月电费</p>
+      </a>
+
+      <a class="calc-card" href="countdown.html" data-cat="时间" data-search="倒计时 纪念日 生日 在一起 多少天 countdown">
+        <span class="go">↗</span><div class="icon">📅</div><h2>倒计时</h2><p>纪念日、生日、在一起的第几天</p>
+      </a>
+
+      <a class="calc-card" href="age.html" data-cat="时间" data-search="年龄 周岁 虚岁 出生日期 生日 age">
+        <span class="go">↗</span><div class="icon">🎂</div><h2>年龄计算器</h2><p>周岁、虚岁、总天数、距下次生日</p>
+      </a>
+
+      <a class="calc-card" href="date-diff.html" data-cat="时间" data-search="日期差 相差 天数 两个日期 date diff">
+        <span class="go">↗</span><div class="icon">📆</div><h2>日期差</h2><p>两个日期差几天，附工作日估算</p>
+      </a>
+
+      <a class="calc-card" href="timestamp.html" data-cat="时间" data-search="时间戳 unix timestamp 毫秒 转换 开发者 timestamp">
+        <span class="go">↗</span><div class="icon">🕐</div><h2>时间戳转换</h2><p>秒 / 毫秒时间戳与本地时间双向互转</p>
+      </a>
+
+      <a class="calc-card" href="random.html" data-cat="日常" data-search="随机数 抽签 骰子 抽奖 random">
+        <span class="go">↗</span><div class="icon">🎲</div><h2>随机数生成</h2><p>区间取数、不重复抽号、掷骰子</p>
+      </a>
+
+      <a class="calc-card" href="password.html" data-cat="日常" data-search="密码 随机 强度 生成 安全 password generator">
+        <span class="go">↗</span><div class="icon">🔐</div><h2>密码生成器</h2><p>本地生成强密码，实时估算破解难度</p>
+      </a>
+
+      <a class="calc-card" href="base64.html" data-cat="日常" data-search="base64 编码 解码 utf8 中文 base64">
+        <span class="go">↗</span><div class="icon">🔡</div><h2>Base64 编解码</h2><p>中文安全的 UTF-8 Base64 互转</p>
+      </a>
+
+      <a class="calc-card" href="textcount.html" data-cat="日常" data-search="字数 字符 行数 阅读时长 文本统计 text count">
+        <span class="go">↗</span><div class="icon">✍️</div><h2>文本统计</h2><p>字数、词数、行数、阅读时长</p>
+      </a>
+
+    </div>
+
+    <div class="empty-note" id="empty">没找到匹配的工具 —— 换个词试试，或点「全部」看完整列表。</div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <div class="label">More from Kudog</div>
+      <h2>同一个人的其他作品</h2>
+    </div>
+  </div>
+  <div class="products">
+    <a class="product" href="https://qr.148668.xyz/" target="_blank" rel="noopener">
+      <span class="pico">▣</span><span class="ptxt"><b>二维码工作台</b><span>qr.148668.xyz</span></span>
+    </a>
+    <a class="product" href="https://xin.148668.xyz/" target="_blank" rel="noopener">
+      <span class="pico">◉</span><span class="ptxt"><b>全网信息聚合</b><span>xin.148668.xyz</span></span>
+    </a>
+    <a class="product" href="https://xy.148668.xyz/" target="_blank" rel="noopener">
+      <span class="pico">✦</span><span class="ptxt"><b>个人导航</b><span>xy.148668.xyz</span></span>
+    </a>
+    <a class="product" href="https://pan.148668.xyz/" target="_blank" rel="noopener">
+      <span class="pico">☁</span><span class="ptxt"><b>网盘</b><span>pan.148668.xyz</span></span>
+    </a>
+    <a class="product" href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">
+      <span class="pico">⌘</span><span class="ptxt"><b>开源仓库</b><span>github.com/GuoBing1989100</span></span>
+    </a>
+    <a class="product" href="https://t.me/Gbdg1989" target="_blank" rel="noopener">
+      <span class="pico">✈</span><span class="ptxt"><b>Telegram</b><span>t.me/Gbdg1989</span></span>
+    </a>
+  </div>
+
+  <section class="faq">
+    <h2>常见问题</h2>
+    <details open><summary>这些计算器收费吗？会上传我的数据吗？</summary><p>全部免费、无广告、无账号。所有运算都在浏览器里用 JavaScript 完成，输入值不会发到任何服务器；每个工具页只在你自己设备上记一份输入，方便下次接着算，可在浏览器设置里清除。</p></details>
+    <details><summary>计算结果能直接拿来用吗？</summary><p>房贷、个税、汇率等结果按通用规则计算，可作为参考；涉及银行实际放款、税务申报、跨境结算时，请以银行或税务机关的最终结果为准。</p></details>
+    <details><summary>能在手机上用吗？会占内存吗？</summary><p>支持手机与平板，页面自适应；每个工具页只有几十 KB，不加载任何第三方统计或广告脚本。</p></details>
+    <details><summary>汇率是实时的吗？</summary><p>打开「汇率换算」时会尝试向公开汇率接口取最新中间价（欧洲央行基准，工作日更新）；若网络不通，自动使用内置的最近基准值并明确标注。</p></details>
+  </section>
+
+  <div class="donate"><p>所有计算都在你的浏览器里完成 · 不上传、不记录、不追踪</p><p style="opacity:.62">无广告 · 无账号 · 手机与电脑都能用</p></div>
+
+  <footer class="footer">
+    © <span data-year>2026</span> CalcSmart 智算 · 由 <a href="https://github.com/GuoBing1989100" target="_blank" rel="noopener">kudogxy</a> 设计并维护<br>
+    <div class="frow"><a href="index.html#tools">全部工具</a><a href="https://qr.148668.xyz/" target="_blank" rel="noopener">二维码工作台</a><a href="https://xin.148668.xyz/" target="_blank" rel="noopener">信息聚合</a><a href="https://xy.148668.xyz/" target="_blank" rel="noopener">导航</a></div>
+  </footer>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js" defer></script>
+<script>
+(function(){
+  var q=document.getElementById('q'), chips=document.querySelectorAll('#chips .chip'),
+      cards=[].slice.call(document.querySelectorAll('.calc-card')),
+      empty=document.getElementById('empty'), cat='全部';
+  function apply(){
+    var term=(q.value||'').trim().toLowerCase(), n=0;
+    cards.forEach(function(c){
+      var okCat = cat==='全部' || c.dataset.cat===cat;
+      var okTerm = !term || (c.dataset.search+' '+c.textContent).toLowerCase().indexOf(term)>-1;
+      var show = okCat && okTerm;
+      c.style.display = show ? '' : 'none';
+      if(show) n++;
+    });
+    empty.classList.toggle('show', n===0);
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){
+    chips.forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active'); cat=b.dataset.cat; apply();
+  });});
+  q.addEventListener('input', apply);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); q.focus(); q.select(); }
+    if(e.key==='Escape' && document.activeElement===q){ q.value=''; apply(); q.blur(); }
+  });
+  var s=new URLSearchParams(location.search).get('q');
+  if(s){ q.value=s; apply(); }
+})();
+</script>
+</body>
+</html>
