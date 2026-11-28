@@ -640,3 +640,14 @@ body::before{display:none!important}
   box-shadow:0 0 16px rgba(34,211,238,.55);
 }
 .container .subtitle{margin-bottom:30px}
+
+/* 移动端：统计条两列，避免第 5 项孤立 */
+@media (max-width:640px){
+  .hero-stats{display:grid;grid-template-columns:repeat(2,1fr)}
+  .hero-stats div{border-right:0!important;border-bottom:1px solid var(--line);padding:12px 18px}
+  .hero-stats div:nth-child(odd){border-right:1px solid var(--line)!important}
+  .hero-stats div:last-child{grid-column:1/-1;border-bottom:0;border-right:0!important}
+  .hero-stats b{font-size:19px}
+  .hero h1{font-size:clamp(28px,7.6vw,40px)}
+  .hero .subtitle{font-size:14px}
+}
